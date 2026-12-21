@@ -7,7 +7,7 @@
 # la malla: si el pipeline termina con todo hecho, sale en segundos y el
 # vigilante lo detecta por la marca 'hecho' y se apaga solo.
 
-$raiz = 'C:\Users\PC\¿\mis\personal\faixas'
+$raiz = Split-Path -Parent $PSScriptRoot
 $vlog = Join-Path $raiz 'datos\procesado\lidar\vigilante.log'
 $PID | Set-Content (Join-Path $raiz 'datos\procesado\lidar\vigilante.pid')
 Add-Content $vlog "$(Get-Date -Format 'yyyy-MM-dd HH:mm') vigilante arrancado (PID $PID)"

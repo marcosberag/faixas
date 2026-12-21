@@ -593,3 +593,12 @@ el resultado, incluido lo que salió mal. Este repositorio y el
 Lo que salió mal está contado con números a lo largo del README: el
 clasificador estacional de Sentinel-2, el detector de cortas, el Catastro
 provincial y las trampas de escala.
+
+### Mantenimiento
+
+El 04/11/2026 se realizó una limpieza de los datos locales,
+reduciendo el tamaño del proyecto de 41,9 GB a 3,4 GB.
+
+Los directorios eliminados y las implicaciones para la
+reproducibilidad se documentan en
+[docs/limpieza_datos_2026-11-04.md](docs/limpieza_datos_2026-11-04.md).
