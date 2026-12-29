@@ -1,0 +1,18 @@
+@font-face{font-family:Archivo;src:url(vendor/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(vendor/fonts/source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:light;
+  --noche:#0c1f1a;--noche-2:#173229;--tinta:#14211c;--gris:#55665f;--linea:#dbe2de;--fondo:#fff;--velo:#f1f4f2;--pino:#1d614a;--foco:#d88a12;
+  --c1:#7fa995;--c2:#c7b24a;--c3:#dd8a2e;--c4:#c04427;--c5:#74183a;--c0:#c3cbc7;
+  --sans:Archivo,"Segoe UI",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--tinta);background:var(--fondo);font-family:var(--sans);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+a{color:var(--pino);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.marca{font-stretch:125%;font-weight:800;font-size:21px;letter-spacing:-.01em;text-decoration:none;color:inherit}
+.saltar{position:fixed;top:-100px;left:12px;z-index:3000;background:#fff;color:var(--tinta);padding:12px}
+.saltar:focus{top:8px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
