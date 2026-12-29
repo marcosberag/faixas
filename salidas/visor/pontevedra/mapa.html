@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1f1a">
+  <meta name="description" content="Mapa de las franjas de protección contra incendios de Pontevedra con la estimación de arbolado por parroquia y concello.">
+  <title>Faixas: mapa de Pontevedra</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1f1a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e0a838' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="comun.css?v=f30c20e49766">
+  <link rel="stylesheet" href="visor.css?v=c561c80fd8ef">
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <script defer src="visor.js?v=ae5985c225cf"></script>
+</head>
+<body>
+  <a class="saltar" href="#concello">Ir a la consulta por concello</a>
+  <header>
+    <h1><a class="marca" href="./">faixas</a> <span class="sr">Mapa de Pontevedra</span></h1>
+    <nav aria-label="Principal"><button id="provincia" type="button">Toda la provincia</button><a href="./">Sobre el estudio</a></nav>
+  </header>
+  <main>
+    <aside aria-label="Consulta y resultados">
+      <div class="consulta">
+        <label class="sr" for="concello">Concello</label>
+        <select id="concello" disabled><option value="">Toda Pontevedra</option></select>
+        <label class="sr" for="buscar">Buscar parroquia</label>
+        <input id="buscar" type="search" placeholder="Buscar parroquia" autocomplete="off" disabled>
+      </div>
+      <div id="resumen" class="resumen" aria-live="polite"><p>Cargando resultados…</p></div>
+      <div class="lista-cab"><h2>Parroquias por hectáreas estimadas</h2><span id="cuenta"></span></div>
+      <ol id="ranking" class="ranking" aria-label="Ranking de parroquias"></ol>
+      <details class="ayuda">
+        <summary>Cómo leer este mapa</summary>
+        <p>Estima arbolado de especies incluidas en la norma dentro de las franjas oficiales. Sirve para priorizar inspección. <strong>No acredita una infracción.</strong></p>
+        <p>Las dos cifras son cotas del modelo, no un intervalo de confianza conjunto. El color y el orden usan su punto medio en hectáreas, no la proporción de franja afectada.</p>
+        <p>LiDAR de 2024, inventario forestal (IFN) de 2010 y clasificador de copas solo donde valida. Resultados del 14 de septiembre de 2026. La ortofoto de fondo es la que sirve hoy el IGN y puede ser de otra fecha.</p>
+        <p id="validacion"></p>
+        <p>En la provincia falta el filtro completo de edificios del Catastro. Las manchas son orientativas y están simplificadas. Los puntos señalan arbolado medido; su especie y su estado actual requieren comprobación.</p>
+        <p>El dosel de más de 35 m se atribuye a eucalipto por una regla de altura: es un supuesto del modelo, no una identificación validada. «Persistente» significa sin evento detectado en 2017–2026; no comprueba 2010–2017.</p>
+        <p>La cobertura corresponde a las franjas publicadas por la Xunta. Un lugar sin datos no equivale a ausencia de riesgo. Los puntos son una selección para inspección, pueden solaparse y no deben sumarse.</p>
+        <p><a href="https://github.com/marcosberag/faixas#readme" target="_blank" rel="noopener">Método, código y limitaciones</a></p>
+        <p><a href="ranking_final_pontevedra.csv" download>Ranking por parroquia (CSV)</a><br><a href="ranking_final_concello_pontevedra.csv" download>Ranking por concello (CSV)</a><br><a href="puntos_inspeccion_pontevedra.csv" download>Puntos de inspección (CSV)</a></p>
+        <p>Elaboración: Marcos Bermejo Agenjo. LiDAR y ortofoto © IGN; franjas e IFN: Xunta de Galicia. <a href="https://github.com/marcosberag/faixas/blob/main/LICENSE-DATOS.md" target="_blank" rel="noopener">Datos derivados: CC BY 4.0 y fuentes</a></p>
+      </details>
+    </aside>
+    <section class="vista" aria-label="Mapa interactivo de Pontevedra">
+      <div id="mapa" role="region" aria-label="Franjas por parroquia; el listado ofrece los mismos resultados"></div>
+      <div class="pie-mapa">
+        <p id="estado" class="estado" role="status">Cargando mapa…</p>
+        <details class="leyenda" open><summary>Hectáreas por parroquia</summary><div>
+          <span class="escala"><i style="--c:var(--c1)">≤8</i><i style="--c:var(--c2)">8–15</i><i style="--c:var(--c3)">15–25</i><i style="--c:var(--c4)">25–40</i><i style="--c:var(--c5)">&gt;40</i><i style="--c:var(--c0)">s/d</i></span>
+          <span class="detalle"><b><i class="punto" style="border-color:#b01657"></i>Dosel &gt;35 m</b><b><i class="punto" style="border-color:#c65f0a"></i>Según inventario</b><b><i class="punto" style="border-color:#3154b5"></i>Disperso clasificado</b></span>
+        </div></details>
+      </div>
+    </section>
+  </main>
+  <noscript>Activa JavaScript para usar el mapa. Puedes descargar el <a href="ranking_final_pontevedra.csv">ranking por parroquia</a>.</noscript>
+</body>
+</html>

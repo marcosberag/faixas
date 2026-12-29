@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import pathlib
+import re
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SITIO = RAIZ / "salidas" / "visor" / "pontevedra"
@@ -78,23 +79,47 @@ def verifica():
     for nombre in ("ranking_final_pontevedra.csv", "ranking_final_concello_pontevedra.csv",
                    "puntos_inspeccion_pontevedra.csv"):
         assert (MET / nombre).read_bytes() == (SITIO / nombre).read_bytes(), nombre
-    html = (RAIZ / "scripts" / "web" / "index.html").read_text(encoding="utf-8")
-    for nombre, etiqueta in (("visor.css", "CSS"), ("visor.js", "JS")):
-        assert (SITIO / nombre).read_bytes() == (RAIZ / "scripts" / "web" / nombre).read_bytes()
-        contenido = (SITIO / nombre).read_text(encoding="utf-8").encode("utf-8")
-        version = hashlib.sha256(contenido).hexdigest()[:12]
-        html = html.replace(f"__{etiqueta}_VERSION__", version)
-    assert (SITIO / "index.html").read_text(encoding="utf-8") == html
+    web = RAIZ / "scripts" / "web"
+    versiones = {}
+    for nombre in ("comun.css", "portada.css", "portada.js", "visor.css", "visor.js"):
+        contenido = (web / nombre).read_text(encoding="utf-8").encode("utf-8")
+        # read_text: tolera el CRLF que pone Git al hacer checkout en Windows.
+        assert (SITIO / nombre).read_text(encoding="utf-8").encode("utf-8") == contenido, nombre
+        versiones[f"__{nombre}__"] = hashlib.sha256(contenido).hexdigest()[:12]
+    for nombre in ("index.html", "mapa.html"):
+        html = (web / nombre).read_text(encoding="utf-8")
+        for marca, version in versiones.items():
+            html = html.replace(marca, version)
+        assert (SITIO / nombre).read_text(encoding="utf-8") == html, nombre
+
+    # La portada lleva las mismas cotas, y sus cifras escritas salen de los datos.
+    portada = lee("portada.json")["parroquias"]
+    medidas = {(c, p): (lo, hi) for p, c, lo, hi, d in portada if lo is not None}
+    assert medidas.keys() == claves.keys()
+    for key, (lo, hi) in medidas.items():
+        assert math.isclose(lo, float(claves[key]["ha_prohibida_min"]), abs_tol=1e-6)
+        assert math.isclose(hi, float(claves[key]["ha_prohibida_max"]), abs_tol=1e-6)
+    assert all(d.startswith("M") for *_, d in portada), "Parroquia sin trazo"
+    texto = (SITIO / "index.html").read_text(encoding="utf-8")
+    miles = lambda v: f"{math.floor(v):,}".replace(",", ".")
+    for cifra in [miles(m["totales"][c]) for c in
+                  ("ha_medida", "ha_arbolado", "ha_prohibida_min", "ha_prohibida_max")]:
+        assert cifra in texto, f"La portada no refleja la cifra {cifra}"
+    # El manifiesto redondea la tasa a 4 decimales; la portada, a 1.
+    fp = re.search(r"<dd>([\d,]+)&nbsp;% <small>IC95 ([\d,]+) a ([\d,]+)<", texto)
+    for escrito, campo in zip(fp.groups(), ("tasa_fp", "tasa_fp_lo", "tasa_fp_hi")):
+        assert abs(float(escrito.replace(",", ".")) - m[campo] * 100) <= 0.0501, campo
     hashes = {"leaflet.js": "20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=",
               "leaflet.css": "p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="}
     for nombre, esperado in hashes.items():
         contenido = (SITIO / "vendor" / "leaflet" / nombre).read_bytes()
         assert base64.b64encode(hashlib.sha256(contenido).digest()).decode() == esperado
     # Comprobar los recursos locales sin depender de la disponibilidad del CDN.
-    for origen in (RAIZ / "scripts" / "web" / "vendor").rglob("*"):
-        if origen.is_file():
-            destino = SITIO / "vendor" / origen.relative_to(RAIZ / "scripts" / "web" / "vendor")
-            assert destino.read_bytes() == origen.read_bytes(), origen.name
+    for carpeta in ("vendor", "img"):
+        for origen in (web / carpeta).rglob("*"):
+            if origen.is_file():
+                destino = SITIO / origen.relative_to(web)
+                assert destino.read_bytes() == origen.read_bytes(), origen.name
     assert (SITIO / "vendor" / "leaflet" / "LICENSE").exists()
     assert (SITIO / ".nojekyll").exists()
     print(f"OK: {len(vistas)} parroquias, {len(m['concellos'])} concellos, "

@@ -38,6 +38,30 @@ cambio en `main` por si solo no actualiza la web.
 
 ## Datos y limites
 
+## Paginas
+
+- `index.html`: portada con el hallazgo, comparador ortofoto/LiDAR (Mourentan),
+  embudo de la medicion, concellos, validacion y resultados negativos. Sus
+  cifras de texto van escritas en el HTML; `verifica_visor.py` comprueba los
+  totales y la tasa de FP contra el manifiesto. El resto (AUC, 3.197 bloques,
+  sensibilidad, pruebas fallidas) hay que revisarlo a mano si cambia.
+- `mapa.html`: el explorador. Los enlaces antiguos `/?concello=X` redirigen
+  aqui; `?parroquia=Y` abre una parroquia.
+- `portada.json`: la provincia como trazos SVG, derivado de `parroquias.geojson`.
+
+Para cambiar solo el diseno, sin geopandas ni datos originales:
+
+```powershell
+python scripts/visor_provincia.py
+python scripts/verifica_visor.py
+```
+
+El par de imagenes de `scripts/web/img/` sale recortado de
+`salidas/hilo/03_ortofoto_vs_chm.png` (ortofoto PNOA y LiDAR del IGN). Las
+tipografias Archivo y Source Serif 4 (OFL) van locales en `vendor/fonts`.
+
+## Que muestra el mapa
+
 El mapa muestra las franjas oficiales, no los limites administrativos de las
 parroquias. Consulta las 563 parroquias de 54 concellos con resultados en la capa
 disponible. No cubre lugares sin franja publicada.
