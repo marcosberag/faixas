@@ -40,14 +40,21 @@ cambio en `main` por si solo no actualiza la web.
 
 ## Paginas
 
-- `index.html`: portada con el hallazgo, comparador ortofoto/LiDAR (Mourentan),
-  embudo de la medicion, concellos, validacion y resultados negativos. Sus
-  cifras de texto van escritas en el HTML; `verifica_visor.py` comprueba los
-  totales y la tasa de FP contra el manifiesto. El resto (AUC, 3.197 bloques,
-  sensibilidad, pruebas fallidas) hay que revisarlo a mano si cambia.
-- `mapa.html`: el explorador. Los enlaces antiguos `/?concello=X` redirigen
-  aqui; `?parroquia=Y` abre una parroquia.
-- `portada.json`: la provincia como trazos SVG, derivado de `parroquias.geojson`.
+- `index.html`: portada editorial en espanol e ingles (`?lang=en` y `localStorage`)
+  con el hallazgo, comparador ortofoto/LiDAR (Mourentan), calculo provincial,
+  distribucion por concello, validacion y metodos descartados. `verifica_visor.py`
+  comprueba los totales, la tasa de FP, sensibilidad, 3.197 bloques, 400/150 puntos
+  y resultados negativos contra los CSV y logs del repositorio (salvo la regla de
+  dos veranos, cuyo CSV intermedio se elimino en la limpieza de noviembre de 2026).
+- `mapa.html`: el explorador, tambien bilingue (`?lang=en`). Los enlaces antiguos
+  `/?concello=X` o `/?parroquia=Y` redirigen aqui; `?parroquia=Y` abre una parroquia.
+- `portada.json`: la provincia como trazos SVG relativos compactos, derivado de
+  `parroquias.geojson`.
+- `datos/parroquias-vista.pack.json` y `datos/franjas-XX.pack.json`: capas
+  codificadas por polyline entero derivadas de `parroquias.geojson`. El mapa carga
+  al inicio solo la vista general simplificada (~630 KB) y descarga bajo demanda las
+  franjas a resolucion completa (5 decimales, sin perdida) de cada concello al
+  seleccionarlo o a partir del zoom 12.
 
 Para cambiar solo el diseno, sin geopandas ni datos originales:
 
@@ -56,8 +63,8 @@ python scripts/visor_provincia.py
 python scripts/verifica_visor.py
 ```
 
-El par de imagenes de `scripts/web/img/` sale recortado de
-`salidas/hilo/03_ortofoto_vs_chm.png` (ortofoto PNOA y LiDAR del IGN). Las
+El par de imagenes de `scripts/web/img/` (WebP con respaldo JPEG) sale recortado
+de `salidas/hilo/03_ortofoto_vs_chm.png` (ortofoto PNOA y LiDAR del IGN). Las
 tipografias Archivo y Source Serif 4 (OFL) van locales en `vendor/fonts`.
 
 ## Que muestra el mapa

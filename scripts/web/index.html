@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c1f1a">
-  <title>Faixas: árboles en las franjas contra incendios de Pontevedra</title>
-  <meta name="description" content="Estimación, parroquia a parroquia, del arbolado no permitido en las franjas de protección contra incendios de Pontevedra, medida con LiDAR público y validada contra ortofoto.">
-  <script>/* Enlaces antiguos: el mapa estaba en la raíz. */if(/[?&]concello=/.test(location.search))location.replace("mapa.html"+location.search)</script>
+  <title>Faixas: arbolado en las franjas contra incendios de Pontevedra</title>
+  <meta name="description" content="Estimación por parroquia del arbolado de especies no permitidas en las franjas de 50 m de Pontevedra, con LiDAR público y validación contra ortofoto.">
+  <script>/* Enlaces antiguos: el mapa estaba en la raíz. */if(/[?&](concello|parroquia)=/.test(location.search))location.replace("mapa.html"+location.search)</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1f1a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e0a838' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="preload" href="vendor/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="comun.css?v=__comun.css__">
@@ -14,32 +14,45 @@
   <script defer src="portada.js?v=__portada.js__"></script>
 </head>
 <body>
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <a class="saltar" href="#contenido" data-i18n="saltar">Saltar al contenido</a>
 
   <div class="portada">
-    <nav aria-label="Principal">
-      <a class="marca" href="./">faixas</a>
-      <div><a href="#medicion">Método</a><a href="#validacion">Validación</a><a class="boton" href="mapa.html">Abrir el mapa</a></div>
+    <nav aria-label="Principal" data-i18n-aria="navAria">
+      <a class="marca" id="inicio-link" href="./">faixas</a>
+      <div class="nav-acciones">
+        <a href="#medicion" data-i18n="navMetodo">Método</a>
+        <a href="#validacion" data-i18n="navValidacion">Validación</a>
+        <div class="idioma" role="group" aria-label="Idioma" data-i18n-aria="idiomaAria">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="boton mapa-link" href="mapa.html" data-i18n="abrirMapa">Abrir el mapa</a>
+      </div>
     </nav>
     <header>
       <div class="titular">
-        <h1>La ley dice dónde no puede haber ciertos árboles. Este mapa estima dónde los hay.</h1>
-        <p>En Galicia, los 50 metros alrededor de pueblos y casas deben estar libres de pinos, eucaliptos y acacias, entre otras especies. En la provincia de Pontevedra quedan dentro, según esta estimación,</p>
-        <p class="cifra"><span id="total">4.770 a 8.141</span> <small>hectáreas</small></p>
+        <h1 data-i18n="h1">Arbolado en las franjas de 50&nbsp;m de Pontevedra</h1>
+        <p data-i18n="subtitulo">La Ley 3/2007 obliga a retirar eucaliptos, determinados pinos y acacias en los 50 metros alrededor de núcleos y viviendas. Estimación provincial con LiDAR público:</p>
+        <p class="cifra"><span id="total">4.770–8.141</span> <small data-i18n="hectareas">hectáreas</small></p>
         <form id="busqueda" role="search">
-          <label for="lugar">Busca tu parroquia o concello</label>
-          <div><input id="lugar" list="lugares" autocomplete="off" placeholder="Ej.: Ponteareas"><button>Ver en el mapa</button></div>
-          <datalist id="lugares"></datalist>
+          <label for="lugar" data-i18n="buscarLabel">Buscar parroquia o concello</label>
+          <div class="campo-busqueda">
+            <div class="caja-input">
+              <input id="lugar" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugerencias" autocomplete="off" placeholder="Ej.: Ponteareas" data-i18n-placeholder="buscarPlaceholder">
+              <ul id="sugerencias" class="sugerencias" role="listbox" aria-label="Sugerencias de lugares" data-i18n-aria="sugerenciasAria" hidden></ul>
+            </div>
+            <button type="submit" data-i18n="verMapa">Ver en el mapa</button>
+          </div>
           <p id="aviso-busqueda" role="status"></p>
         </form>
-        <p class="salvedad">Sirve para decidir dónde inspeccionar primero. No acredita ninguna infracción ni identifica propietarios.</p>
+        <p class="salvedad" data-i18n="salvedad">Herramienta para priorizar inspección. No acredita infracciones ni identifica propietarios.</p>
       </div>
       <figure class="provincia">
-        <svg id="provincia" role="img" aria-label="Mapa de Pontevedra dibujado solo con sus franjas de protección, coloreadas por hectáreas estimadas en cada parroquia"></svg>
+        <svg id="provincia" role="img" aria-label="Mapa de Pontevedra dibujado solo con sus franjas de protección, coloreadas por hectáreas estimadas en cada parroquia" data-i18n-aria="svgAria"></svg>
         <figcaption>
-          <span id="lectura" aria-live="polite">Cada trazo es una franja oficial. Pasa por encima para leer una parroquia.</span>
-          <span class="escala" aria-label="Hectáreas estimadas por parroquia, punto medio">
-            <i class="n1">hasta 8</i><i class="n2">8 a 15</i><i class="n3">15 a 25</i><i class="n4">25 a 40</i><i class="n5">más de 40 ha</i>
+          <span id="lectura" aria-live="polite" data-i18n="lecturaInicial">Cada trazo es una franja oficial. Pasa el cursor para consultar una parroquia.</span>
+          <span class="escala" aria-label="Hectáreas estimadas por parroquia, punto medio" data-i18n-aria="escalaAria">
+            <i class="n1" data-i18n="e1">hasta 8</i><i class="n2" data-i18n="e2">8 a 15</i><i class="n3" data-i18n="e3">15 a 25</i><i class="n4" data-i18n="e4">25 a 40</i><i class="n5" data-i18n="e5">más de 40 ha</i>
           </span>
         </figcaption>
       </figure>
@@ -49,33 +62,38 @@
   <main id="contenido">
     <section class="ancha dos" aria-labelledby="t-mirada">
       <div>
-        <h2 id="t-mirada">Desde el aire todo es verde. El láser mide la altura.</h2>
-        <p>Una ortofoto enseña que hay árboles, pero no cuánto miden. El vuelo LiDAR público de 2024 lanza pulsos de láser y devuelve la altura de cada metro cuadrado sobre el suelo.</p>
-        <p>Este encuadre de Mourentán (Arbo) mide 240 metros de lado. Las líneas amarillas son el límite de la franja. Lo que queda perfilado en rojo pasa de 35 metros, una altura que el modelo atribuye a eucalipto.</p>
-        <div class="alturas" aria-hidden="true"><span></span><b>0 m</b><b>20 m</b><b>40 m o más</b></div>
+        <h2 id="t-mirada" data-i18n="tMirada">Ortofoto y altura LiDAR</h2>
+        <p data-i18n="pMirada">El vuelo LiDAR público de 2024 mide la altura del dosel en celdas de 1&nbsp;m². En este encuadre de 240&nbsp;m en Mourentán (Arbo), las líneas amarillas marcan la franja de 50&nbsp;m y el contorno rojo señala arbolado de más de 35&nbsp;m, atribuido a eucalipto por el modelo.</p>
+        <div class="alturas" aria-hidden="true"><span></span><b data-i18n="alt0">0 m</b><b data-i18n="alt20">20 m</b><b data-i18n="alt40">40 m o más</b></div>
       </div>
       <figure>
         <div class="comparador" id="comparador">
-          <img src="img/mourentan-lidar.jpg" alt="Altura del arbolado medida con LiDAR: grandes manchas de más de 35 metros atraviesan la franja" width="760" height="760">
-          <img class="encima" src="img/mourentan-ortofoto.jpg" alt="Ortofoto del mismo lugar: casas, huertas y un monte denso de aspecto uniforme" width="760" height="760">
-          <input type="range" min="0" max="100" value="55" aria-label="Comparar ortofoto y altura LiDAR">
+          <picture>
+            <source srcset="img/mourentan-lidar.webp" type="image/webp">
+            <img src="img/mourentan-lidar.jpg" alt="Altura del arbolado medida con LiDAR: masas de más de 35 metros dentro de la franja" data-i18n-alt="altLidar" width="760" height="760" loading="lazy" decoding="async">
+          </picture>
+          <picture class="encima">
+            <source srcset="img/mourentan-ortofoto.webp" type="image/webp">
+            <img src="img/mourentan-ortofoto.jpg" alt="Ortofoto del mismo encuadre en Mourentán: viviendas, huertas y masa arbolada" data-i18n-alt="altOrto" width="760" height="760" loading="lazy" decoding="async">
+          </picture>
+          <input type="range" min="0" max="100" value="55" aria-label="Comparar ortofoto y altura LiDAR" data-i18n-aria="compararAria">
         </div>
-        <figcaption><span>Ortofoto, septiembre de 2023</span><span>Altura LiDAR, 2024</span></figcaption>
+        <figcaption><span data-i18n="capOrto">Ortofoto, septiembre de 2023</span><span data-i18n="capLidar">Altura LiDAR, 2024</span></figcaption>
       </figure>
     </section>
 
     <section class="ancha" id="medicion" aria-labelledby="t-medicion">
-      <h2 id="t-medicion">De la franja entera a lo que la norma no permite</h2>
+      <h2 id="t-medicion" data-i18n="tMedicion">De la franja medida a las cotas</h2>
       <ol class="embudo">
-        <li><div class="barra" style="--a:100%"></div><p><b>38.601 ha</b> de franja oficial medida, en 563 parroquias de 54 concellos. Son 3.197 bloques LiDAR de 1 km².</p></li>
-        <li><div class="barra arbol" style="--a:32.9%"></div><p><b>12.709 ha</b> con arbolado de más de 5,5 m, umbral calibrado a mano contra ortofoto en 400 puntos.</p></li>
-        <li><div class="barra mal" style="--a:21.1%;--min:12.4%"></div><p><b>4.770 a 8.141 ha</b> de especies incluidas en la norma, según el inventario forestal, la serie de satélite 2017–2026 y un clasificador de copas allí donde supera la validación.</p></li>
+        <li><div class="barra" style="--a:100%"></div><p data-i18n-html="embudo1"><b>38.601 ha</b> de franja oficial medida en 563 parroquias de 54 concellos (3.197 bloques LiDAR de 1&nbsp;km²).</p></li>
+        <li><div class="barra arbol" style="--a:32.9%"></div><p data-i18n-html="embudo2"><b>12.709 ha</b> con arbolado desde 5,5&nbsp;m, umbral calibrado contra ortofoto en 400 puntos.</p></li>
+        <li><div class="barra mal" style="--a:21.1%;--min:12.4%"></div><p data-i18n-html="embudo3"><b>4.770–8.141 ha</b> de especies listadas, combinando inventario forestal (IFN 2010), serie Sentinel-2 2017–2026 y clasificador de copas donde supera la validación.</p></li>
       </ol>
-      <p class="nota">La franja rayada es la incertidumbre sobre la especie y la detección. Son cotas del modelo, no un intervalo de confianza conjunto del 95&nbsp;%.</p>
+      <p class="nota" data-i18n="notaEmbudo">La zona rayada refleja la incertidumbre en especie y detección. Son cotas del modelo, no un intervalo de confianza conjunto del 95&nbsp;%.</p>
     </section>
 
     <section class="ancha" aria-labelledby="t-donde">
-      <h2 id="t-donde">Dónde se concentra</h2>
+      <h2 id="t-donde" data-i18n="tDonde">Distribución por concello</h2>
       <p class="entrada" id="concentracion"></p>
       <div class="eje" aria-hidden="true"><span></span><div id="marcas"></div></div>
       <ol id="concellos" class="rangos"></ol>
@@ -84,52 +102,52 @@
 
     <section class="ancha dos" id="validacion" aria-labelledby="t-validacion">
       <div>
-        <h2 id="t-validacion">Cuánto se puede creer</h2>
-        <p>Se sortearon 150 puntos nuevos en toda la provincia y se comprobaron a ciegas contra ortofoto. De cada 100 sitios donde el modelo marca árbol, unos 80 lo tienen.</p>
+        <h2 id="t-validacion" data-i18n="tValidacion">Validación fuera de muestra</h2>
+        <p data-i18n="pValidacion">Se comprobaron a ciegas 150 puntos nuevos de la provincia contra ortofoto. En torno a 80 de cada 100 detecciones del modelo corresponden a arbolado real.</p>
         <dl>
-          <div><dt>Falsos positivos</dt><dd>20,1&nbsp;% <small>IC95 12,8 a 28,0</small></dd></div>
-          <div><dt>Árboles que detecta</dt><dd>90,1&nbsp;% <small>IC95 83,6 a 96,5</small></dd></div>
+          <div><dt data-i18n="dtFp">Falsos positivos</dt><dd data-i18n-html="ddFp">20,1&nbsp;% <small>IC95 12,8 a 28,0</small></dd></div>
+          <div><dt data-i18n="dtSens">Sensibilidad</dt><dd data-i18n-html="ddSens">90,1&nbsp;% <small>IC95 83,6 a 96,5</small></dd></div>
         </dl>
-        <p class="nota">De los 150 puntos, 134 los anotó una persona y 16 negativos claros los descartó un prefiltro de IA sin comprobación humana. La cifra mide la detección de árboles, no la especie.</p>
+        <p class="nota" data-i18n="notaValidacion">De los 150 puntos, 134 los anotó una persona y 16 negativos claros los descartó un prefiltro de IA sin comprobación humana. La cifra mide detección de arbolado, no especie.</p>
       </div>
       <figure>
-        <div id="cien" role="img" aria-label="Cien cuadros: 80 aciertos y 20 falsos positivos"></div>
-        <figcaption><span><i class="si"></i>Había árbol</span><span><i class="no"></i>No lo había</span></figcaption>
+        <div id="cien" role="img" aria-label="Cien cuadros: 80 aciertos y 20 falsos positivos" data-i18n-aria="cienAria"></div>
+        <figcaption><span data-i18n-html="leySi"><i class="si"></i>Con árbol</span><span data-i18n-html="leyNo"><i class="no"></i>Sin árbol</span></figcaption>
       </figure>
     </section>
 
     <section class="ancha" aria-labelledby="t-fallos">
-      <h2 id="t-fallos">Lo que se probó y no funcionó</h2>
-      <p class="entrada">Cuatro métodos probados en la comarca piloto, A Paradanta, quedaron fuera del resultado. Se publican con los números por los que se descartaron.</p>
+      <h2 id="t-fallos" data-i18n="tFallos">Métodos descartados</h2>
+      <p class="entrada" data-i18n="pFallos">Pruebas evaluadas en la comarca piloto (A Paradanta) que quedaron fuera del producto por sus resultados en validación.</p>
       <table class="fallos">
-        <thead><tr><th scope="col">Idea</th><th scope="col">Medido</th><th scope="col">Por qué se cayó</th></tr></thead>
+        <thead><tr><th scope="col" data-i18n="thMetodo">Método</th><th scope="col" data-i18n="thMedido">Medido</th><th scope="col" data-i18n="thMotivo">Motivo de descarte</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Distinguir especies con las estaciones de Sentinel-2</th><td>AUC 0,746</td><td>Fuera de la zona de entrenamiento iba de 0,30 a 0,93. Sin estabilidad no hay corrección posible.</td></tr>
-          <tr><th scope="row">Detectar cortas exigiendo dos veranos de caída</th><td>pierde 12 de 16</td><td>El eucalipto rebrota en un año y la hierba cubre el hueco.</td></tr>
-          <tr><th scope="row">Avisar de arbolado cortado después del vuelo</th><td>1 de 13 confirmado</td><td>La sequía se parece demasiado a una corta. Los avisos no se publican.</td></tr>
-          <tr><th scope="row">Reconocer la especie a ojo sobre la ortofoto</th><td>0 de la lista</td><td>En comarca de pino y eucalipto no se identificó ninguno. La referencia pasó a ser el inventario forestal.</td></tr>
+          <tr><th scope="row" data-i18n="f1m">Fenología estacional con Sentinel-2</th><td data-i18n="f1v">AUC 0,746</td><td data-i18n="f1d">Rendimiento inestable por zonas (0,30 a 0,93 fuera de muestra); impide calibrar una corrección.</td></tr>
+          <tr><th scope="row" data-i18n="f2m">Regla de dos veranos para detectar cortas</th><td data-i18n="f2v">pierde 12 de 16</td><td data-i18n="f2d">El rebrote del eucalipto y la hierba recuperan el índice vegetal en un año.</td></tr>
+          <tr><th scope="row" data-i18n="f3m">Avisos de corta posteriores al vuelo LiDAR</th><td data-i18n="f3v">1 de 13 confirmado</td><td data-i18n="f3d">La sequía produce caídas de verdor indistinguibles de una corta; avisos omitidos.</td></tr>
+          <tr><th scope="row" data-i18n="f4m">Clasificación visual de especies en ortofoto</th><td data-i18n="f4v">0 de la lista</td><td data-i18n="f4d">Ninguna especie prohibida identificada a ojo en comarca de pino y eucalipto; se adoptó el inventario forestal.</td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="cierre" aria-labelledby="t-cierre">
       <div class="ancha">
-        <h2 id="t-cierre">Hecho con datos abiertos y un portátil de ocho años</h2>
-        <p>Código, método y datos son públicos para que cualquiera pueda repetirlo o corregirlo.</p>
-        <p class="acciones"><a class="boton" href="mapa.html">Abrir el mapa</a><a href="https://github.com/marcosberag/faixas#readme">Código y método</a></p>
-        <ul aria-label="Descargas">
-          <li><a href="ranking_final_pontevedra.csv" download>Ranking por parroquia (CSV)</a></li>
-          <li><a href="ranking_final_concello_pontevedra.csv" download>Ranking por concello (CSV)</a></li>
-          <li><a href="puntos_inspeccion_pontevedra.csv" download>Puntos de inspección (CSV)</a></li>
+        <h2 id="t-cierre" data-i18n="tCierre">Datos y código</h2>
+        <p data-i18n="pCierre">Código, tablas CSV y notas metodológicas publicados en abierto para reproducción y revisión.</p>
+        <p class="acciones"><a class="boton mapa-link" href="mapa.html" data-i18n="abrirMapa">Abrir el mapa</a><a href="https://github.com/marcosberag/faixas#readme" data-i18n="codigoMetodo">Código y método</a></p>
+        <ul aria-label="Descargas" data-i18n-aria="descargasAria">
+          <li><a href="ranking_final_pontevedra.csv" download data-i18n="dlParroquia">Ranking por parroquia (CSV)</a></li>
+          <li><a href="ranking_final_concello_pontevedra.csv" download data-i18n="dlConcello">Ranking por concello (CSV)</a></li>
+          <li><a href="puntos_inspeccion_pontevedra.csv" download data-i18n="dlPuntos">Puntos de inspección (CSV)</a></li>
         </ul>
       </div>
     </section>
   </main>
 
   <footer class="ancha">
-    <p>Elaboración: Marcos Bermejo Agenjo. Resultados del 14 de septiembre de 2026.</p>
-    <p>LiDAR y ortofoto PNOA © IGN. Franjas e inventario forestal: Xunta de Galicia. <a href="https://github.com/marcosberag/faixas/blob/main/LICENSE-DATOS.md">Datos derivados: CC BY 4.0 y fuentes</a>.</p>
-    <p>Límites: el LiDAR es de 2024 y el inventario de 2010; falta el filtro completo de edificios del Catastro; una zona sin datos no equivale a ausencia de riesgo.</p>
+    <p data-i18n="pieAutor">Elaboración: Marcos Bermejo Agenjo. Resultados del 14 de septiembre de 2026.</p>
+    <p data-i18n-html="pieFuentes">LiDAR y ortofoto PNOA © IGN. Franjas e inventario forestal: Xunta de Galicia. <a href="https://github.com/marcosberag/faixas/blob/main/LICENSE-DATOS.md">Datos derivados: CC BY 4.0 y fuentes</a>.</p>
+    <p data-i18n="pieLimites">Límites: LiDAR de 2024 e inventario de 2010; falta el filtro completo de edificios del Catastro; una zona sin datos no equivale a ausencia de riesgo.</p>
   </footer>
   <noscript><p class="ancha">El mapa y los rankings necesitan JavaScript. Puedes <a href="ranking_final_pontevedra.csv">descargar el ranking por parroquia</a>.</p></noscript>
 </body>

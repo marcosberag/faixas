@@ -14,43 +14,53 @@
   <script defer src="visor.js?v=__visor.js__"></script>
 </head>
 <body>
-  <a class="saltar" href="#concello">Ir a la consulta por concello</a>
+  <a class="saltar" href="#concello" data-i18n="saltar">Ir a la consulta por concello</a>
   <header>
-    <h1><a class="marca" href="./">faixas</a> <span class="sr">Mapa de Pontevedra</span></h1>
-    <nav aria-label="Principal"><button id="provincia" type="button">Toda la provincia</button><a href="./">Sobre el estudio</a></nav>
+    <h1><a class="marca" id="marca-link" href="./">faixas</a> <span class="sr" data-i18n="srTitulo">Mapa de Pontevedra</span></h1>
+    <nav aria-label="Principal" data-i18n-aria="navAria">
+      <button id="provincia" type="button" data-i18n="todaProvincia">Toda la provincia</button>
+      <a id="estudio-link" href="./" data-i18n="sobreEstudio">Sobre el estudio</a>
+      <div class="idioma" role="group" aria-label="Idioma" data-i18n-aria="idiomaAria">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
   </header>
   <main>
-    <aside aria-label="Consulta y resultados">
+    <aside aria-label="Consulta y resultados" data-i18n-aria="asideAria">
       <div class="consulta">
-        <label class="sr" for="concello">Concello</label>
-        <select id="concello" disabled><option value="">Toda Pontevedra</option></select>
-        <label class="sr" for="buscar">Buscar parroquia</label>
-        <input id="buscar" type="search" placeholder="Buscar parroquia" autocomplete="off" disabled>
+        <label class="sr" for="concello" data-i18n="concelloLabel">Concello</label>
+        <select id="concello" disabled><option value="" data-i18n="todaPontevedra">Toda Pontevedra</option></select>
+        <div class="caja-buscar">
+          <label class="sr" for="buscar" data-i18n="buscarLabel">Buscar parroquia o concello</label>
+          <input id="buscar" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugerencias-mapa" placeholder="Buscar parroquia" data-i18n-placeholder="buscarPlaceholder" autocomplete="off" disabled>
+          <ul id="sugerencias-mapa" class="sugerencias-mapa" role="listbox" aria-label="Sugerencias" data-i18n-aria="sugerenciasAria" hidden></ul>
+        </div>
       </div>
-      <div id="resumen" class="resumen" aria-live="polite"><p>Cargando resultados…</p></div>
-      <div class="lista-cab"><h2>Parroquias por hectáreas estimadas</h2><span id="cuenta"></span></div>
-      <ol id="ranking" class="ranking" aria-label="Ranking de parroquias"></ol>
+      <div id="resumen" class="resumen" aria-live="polite"><p data-i18n="cargandoResultados">Cargando resultados…</p></div>
+      <div class="lista-cab"><h2 data-i18n="listaCab">Parroquias por hectáreas estimadas</h2><span id="cuenta"></span></div>
+      <ol id="ranking" class="ranking" aria-label="Ranking de parroquias" data-i18n-aria="rankingAria"></ol>
       <details class="ayuda">
-        <summary>Cómo leer este mapa</summary>
-        <p>Estima arbolado de especies incluidas en la norma dentro de las franjas oficiales. Sirve para priorizar inspección. <strong>No acredita una infracción.</strong></p>
-        <p>Las dos cifras son cotas del modelo, no un intervalo de confianza conjunto. El color y el orden usan su punto medio en hectáreas, no la proporción de franja afectada.</p>
-        <p>LiDAR de 2024, inventario forestal (IFN) de 2010 y clasificador de copas solo donde valida. Resultados del 14 de septiembre de 2026. La ortofoto de fondo es la que sirve hoy el IGN y puede ser de otra fecha.</p>
+        <summary data-i18n="ayudaTitulo">Cómo leer este mapa</summary>
+        <p data-i18n-html="ayuda1">Estima arbolado de especies incluidas en la norma dentro de las franjas oficiales. Sirve para priorizar inspección. <strong>No acredita una infracción.</strong></p>
+        <p data-i18n="ayuda2">Las dos cifras son cotas del modelo, no un intervalo de confianza conjunto. El color y el orden usan su punto medio en hectáreas, no la proporción de franja afectada.</p>
+        <p data-i18n="ayuda3">LiDAR de 2024, inventario forestal (IFN) de 2010 y clasificador de copas solo donde valida. Resultados del 14 de septiembre de 2026. La ortofoto de fondo es la que sirve hoy el IGN y puede ser de otra fecha.</p>
         <p id="validacion"></p>
-        <p>En la provincia falta el filtro completo de edificios del Catastro. Las manchas son orientativas y están simplificadas. Los puntos señalan arbolado medido; su especie y su estado actual requieren comprobación.</p>
-        <p>El dosel de más de 35 m se atribuye a eucalipto por una regla de altura: es un supuesto del modelo, no una identificación validada. «Persistente» significa sin evento detectado en 2017–2026; no comprueba 2010–2017.</p>
-        <p>La cobertura corresponde a las franjas publicadas por la Xunta. Un lugar sin datos no equivale a ausencia de riesgo. Los puntos son una selección para inspección, pueden solaparse y no deben sumarse.</p>
-        <p><a href="https://github.com/marcosberag/faixas#readme" target="_blank" rel="noopener">Método, código y limitaciones</a></p>
-        <p><a href="ranking_final_pontevedra.csv" download>Ranking por parroquia (CSV)</a><br><a href="ranking_final_concello_pontevedra.csv" download>Ranking por concello (CSV)</a><br><a href="puntos_inspeccion_pontevedra.csv" download>Puntos de inspección (CSV)</a></p>
-        <p>Elaboración: Marcos Bermejo Agenjo. LiDAR y ortofoto © IGN; franjas e IFN: Xunta de Galicia. <a href="https://github.com/marcosberag/faixas/blob/main/LICENSE-DATOS.md" target="_blank" rel="noopener">Datos derivados: CC BY 4.0 y fuentes</a></p>
+        <p data-i18n="ayuda4">En la provincia falta el filtro completo de edificios del Catastro. Las manchas son orientativas y están simplificadas. Los puntos señalan arbolado medido; su especie y su estado actual requieren comprobación.</p>
+        <p data-i18n="ayuda5">El dosel de más de 35 m se atribuye a eucalipto por una regla de altura: es un supuesto del modelo, no una identificación validada. «Persistente» significa sin evento detectado en 2017–2026; no comprueba 2010–2017.</p>
+        <p data-i18n="ayuda6">La cobertura corresponde a las franjas publicadas por la Xunta. Un lugar sin datos no equivale a ausencia de riesgo. Los puntos son una selección para inspección, pueden solaparse y no deben sumarse.</p>
+        <p><a href="https://github.com/marcosberag/faixas#readme" target="_blank" rel="noopener" data-i18n="ayudaCodigo">Método, código y limitaciones</a></p>
+        <p><a href="ranking_final_pontevedra.csv" download data-i18n="dlParroquia">Ranking por parroquia (CSV)</a><br><a href="ranking_final_concello_pontevedra.csv" download data-i18n="dlConcello">Ranking por concello (CSV)</a><br><a href="puntos_inspeccion_pontevedra.csv" download data-i18n="dlPuntos">Puntos de inspección (CSV)</a></p>
+        <p data-i18n-html="ayudaLicencia">Elaboración: Marcos Bermejo Agenjo. LiDAR y ortofoto © IGN; franjas e IFN: Xunta de Galicia. <a href="https://github.com/marcosberag/faixas/blob/main/LICENSE-DATOS.md" target="_blank" rel="noopener">Datos derivados: CC BY 4.0 y fuentes</a></p>
       </details>
     </aside>
-    <section class="vista" aria-label="Mapa interactivo de Pontevedra">
-      <div id="mapa" role="region" aria-label="Franjas por parroquia; el listado ofrece los mismos resultados"></div>
+    <section class="vista" aria-label="Mapa interactivo de Pontevedra" data-i18n-aria="vistaAria">
+      <div id="mapa" role="region" aria-label="Franjas por parroquia; el listado ofrece los mismos resultados" data-i18n-aria="mapaAria"></div>
       <div class="pie-mapa">
-        <p id="estado" class="estado" role="status">Cargando mapa…</p>
-        <details class="leyenda" open><summary>Hectáreas por parroquia</summary><div>
-          <span class="escala"><i style="--c:var(--c1)">≤8</i><i style="--c:var(--c2)">8–15</i><i style="--c:var(--c3)">15–25</i><i style="--c:var(--c4)">25–40</i><i style="--c:var(--c5)">&gt;40</i><i style="--c:var(--c0)">s/d</i></span>
-          <span class="detalle"><b><i class="punto" style="border-color:#b01657"></i>Dosel &gt;35 m</b><b><i class="punto" style="border-color:#c65f0a"></i>Según inventario</b><b><i class="punto" style="border-color:#3154b5"></i>Disperso clasificado</b></span>
+        <p id="estado" class="estado" role="status" data-i18n="cargandoMapa">Cargando mapa…</p>
+        <details class="leyenda" open><summary data-i18n="leyendaTitulo">Hectáreas por parroquia</summary><div>
+          <span class="escala"><i style="--c:var(--c1)">≤8</i><i style="--c:var(--c2)">8–15</i><i style="--c:var(--c3)">15–25</i><i style="--c:var(--c4)">25–40</i><i style="--c:var(--c5)">&gt;40</i><i style="--c:var(--c0)" data-i18n="sd">s/d</i></span>
+          <span class="detalle"><b data-i18n-html="det35"><i class="punto" style="border-color:#b01657"></i>Dosel &gt;35 m</b><b data-i18n-html="detIfn"><i class="punto" style="border-color:#c65f0a"></i>Según inventario</b><b data-i18n-html="detCopas"><i class="punto" style="border-color:#3154b5"></i>Disperso clasificado</b></span>
         </div></details>
       </div>
     </section>

@@ -1,16 +1,21 @@
 body{font-size:14px}
 header{height:60px;background:var(--noche);color:#f2f6f3;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px}
-header h1{margin:0;font-size:inherit}
-header nav{display:flex;align-items:center;gap:20px}
-header nav a{color:inherit;font-weight:550}
-header button{background:transparent;border:1px solid #4d6e61;border-radius:3px;color:inherit;min-height:38px;padding:6px 13px}
-header button:hover{background:var(--noche-2)}
+header h1{margin:0;font-size:inherit;flex-shrink:0}
+header nav{display:flex;align-items:center;gap:16px}
+header nav a{color:inherit;font-weight:550;white-space:nowrap}
+header nav>button{background:transparent;border:1px solid #4d6e61;border-radius:3px;color:inherit;min-height:36px;padding:6px 12px;white-space:nowrap}
+header nav>button:hover{background:var(--noche-2)}
 main{height:calc(100dvh - 60px);display:grid;grid-template-columns:380px minmax(0,1fr)}
 aside{display:flex;flex-direction:column;min-height:0;overflow:auto;background:#fff;border-right:1px solid var(--linea);scrollbar-width:thin}
 aside>*{flex-shrink:0}
 .consulta{display:grid;gap:8px;padding:18px 20px 16px}
 .consulta select,.consulta input{width:100%;min-height:44px;padding:9px 12px;background:var(--velo);border:1px solid transparent;border-radius:3px}
 .consulta select:disabled,.consulta input:disabled{opacity:.6}
+.caja-buscar{position:relative}
+.sugerencias-mapa{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:25;list-style:none;margin:0;padding:4px 0;background:#fff;border:1px solid var(--linea);border-radius:3px;box-shadow:0 8px 22px rgb(12 31 26/.16)}
+.sugerencias-mapa li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 12px;cursor:pointer;font-size:13px;color:var(--tinta)}
+.sugerencias-mapa li small{font-size:11px;color:var(--gris);white-space:nowrap;flex-shrink:0}
+.sugerencias-mapa li:hover,.sugerencias-mapa li[aria-selected=true]{background:var(--velo);box-shadow:inset 3px 0 var(--pino)}
 .resumen{padding:0 20px 18px;border-bottom:2px solid var(--tinta)}
 .resumen h2{margin:0;font-size:15px;font-weight:650}
 .resumen p{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--gris)}
@@ -70,13 +75,16 @@ aside>*{flex-shrink:0}
 noscript{position:fixed;inset:80px 15px auto;background:#fff;padding:20px;z-index:4000}
 
 @media(max-width:760px){
-  header{height:54px;padding:0 14px}
-  header nav{gap:12px;font-size:13px}
-  header button{font-size:12px;padding:5px 9px}
+  header{height:54px;padding:0 12px;gap:8px}
+  header nav{gap:8px;font-size:12px}
+  header nav>button{font-size:12px;padding:5px 8px;min-height:32px}
+  .idioma button{padding:5px 7px;min-height:30px}
   main{height:calc(100dvh - 54px);grid-template-columns:1fr;grid-template-rows:minmax(240px,1fr) minmax(200px,44dvh)}
   aside{grid-row:2;border-right:0;border-top:2px solid var(--tinta)}
   .vista{grid-row:1}
-  .consulta{grid-template-columns:1fr 1fr;padding:10px 14px}
+  .consulta{position:relative;grid-template-columns:1fr 1fr;padding:10px 14px}
+  .caja-buscar{position:static}
+  .sugerencias-mapa{left:14px;right:14px;top:calc(100% - 4px)}
   .consulta select,.consulta input{font-size:16px}
   .resumen{padding:0 14px 12px}
   .resumen .cotas{font-size:28px}
