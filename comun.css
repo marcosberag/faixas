@@ -15,4 +15,8 @@ a{color:var(--pino);text-underline-offset:3px;text-decoration-thickness:1px}
 .marca{font-stretch:125%;font-weight:800;font-size:21px;letter-spacing:-.01em;text-decoration:none;color:inherit}
 .saltar{position:fixed;top:-100px;left:12px;z-index:3000;background:#fff;color:var(--tinta);padding:12px}
 .saltar:focus{top:8px}
+.idioma{display:inline-flex;border:1px solid #4d6e61;border-radius:3px;overflow:hidden;font-size:12px;font-weight:650;letter-spacing:.03em;flex-shrink:0}
+.idioma button{background:transparent;border:0;color:#bfd0c8;padding:6px 8px;min-height:32px;line-height:1}
+.idioma button:hover{color:#fff;background:var(--noche-2)}
+.idioma button[aria-pressed=true]{background:#f2f6f3;color:var(--noche)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
